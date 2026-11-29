@@ -1,0 +1,218 @@
+//1
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         int[] arr = { 2, 5, 8, 3, 2, 7, 5, 10, 4 };
+
+//         int even = 0;
+//         int odd = 0;
+//         int unique = 0;
+
+//         for (int i = 0; i < arr.Length; i++)
+//         {
+//             if (arr[i] % 2 == 0)
+//                 even++;
+//             else
+//                 odd++;
+
+//             int count = 0;
+
+//             for (int j = 0; j < arr.Length; j++)
+//             {
+//                 if (arr[i] == arr[j])
+//                     count++;
+//             }
+
+//             if (count == 1)
+//                 unique++;
+//         }
+
+//         Console.WriteLine("Парних елементів: " + even);
+//         Console.WriteLine("Непарних елементів: " + odd);
+//         Console.WriteLine("Унікальних елементів: " + unique);
+//     }
+// }
+//2
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         int[] arr = { 2, 5, 8, 3, 10, 1, 6, 9 };
+
+//         Console.Write("Введіть число: ");
+//         int number = Convert.ToInt32(Console.ReadLine());
+
+//         int count = 0;
+
+//         for (int i = 0; i < arr.Length; i++)
+//         {
+//             if (arr[i] < number)
+//             {
+//                 count++;
+//             }
+//         }
+
+//         Console.WriteLine("Кількість елементів менших за " + number + ": " + count);
+//     }
+// }
+//3
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         int[] arr = { 7, 6, 5, 3, 4, 7, 6, 5, 8, 7, 6, 5 };
+
+//         Console.Write("Введіть перше число: ");
+//         int a = Convert.ToInt32(Console.ReadLine());
+
+//         Console.Write("Введіть друге число: ");
+//         int b = Convert.ToInt32(Console.ReadLine());
+
+//         Console.Write("Введіть третє число: ");
+//         int c = Convert.ToInt32(Console.ReadLine());
+
+//         int count = 0;
+
+//         for (int i = 0; i < arr.Length - 2; i++)
+//         {
+//             if (arr[i] == a && arr[i + 1] == b && arr[i + 2] == c)
+//             {
+//                 count++;
+//             }
+//         }
+
+//         Console.WriteLine("Кількість повторень: " + count);
+//     }
+// }
+// 4
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         int[] arr1 = { 1, 2, 3, 4, 5, 2 };
+//         int[] arr2 = { 3, 4, 5, 6, 7, 3 };
+
+//         int[] result = new int[arr1.Length];
+//         int count = 0;
+
+//         for (int i = 0; i < arr1.Length; i++)
+//         {
+//             for (int j = 0; j < arr2.Length; j++)
+//             {
+//                 if (arr1[i] == arr2[j])
+//                 {
+//                     bool exists = false;
+
+//                     for (int k = 0; k < count; k++)
+//                     {
+//                         if (result[k] == arr1[i])
+//                         {
+//                             exists = true;
+//                             break;
+//                         }
+//                     }
+
+//                     if (!exists)
+//                     {
+//                         result[count] = arr1[i];
+//                         count++;
+//                     }
+
+//                     break;
+//                 }
+//             }
+//         }
+
+//         Console.WriteLine("Спільні елементи:");
+
+//         for (int i = 0; i < count; i++)
+//         {
+//             Console.Write(result[i] + " ");
+//         }
+//     }
+// }
+// 5
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         Console.Write("Введіть речення: ");
+//         string text = Console.ReadLine();
+
+//         string[] words = text.Split(' ');
+
+//         for (int i = 0; i < words.Length; i++)
+//         {
+//             char[] letters = words[i].ToCharArray();
+
+//             Array.Reverse(letters);
+
+//             words[i] = new string(letters);
+//         }
+
+//         string result = string.Join(" ", words);
+
+//         Console.WriteLine("Результат: " + result);
+//     }
+// }
+// 6
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         Console.Write("Введіть речення: ");
+//         string text = Console.ReadLine().ToLower();
+
+//         string vowels = "аеєиіїоуюя";
+
+//         int count = 0;
+
+//         for (int i = 0; i < text.Length; i++)
+//         {
+//             if (vowels.Contains(text[i]))
+//             {
+//                 count++;
+//             }
+//         }
+
+//         Console.WriteLine("Кількість голосних літер: " + count);
+//     }
+// }
+// 7
+// using System;
+
+// class Program
+// {
+//     static void Main()
+//     {
+//         Console.Write("Введіть речення: ");
+//         string text = Console.ReadLine();
+
+//         Console.Write("Введіть слово для пошуку: ");
+//         string word = Console.ReadLine();
+
+//         int count = 0;
+//         int index = 0;
+
+//         while ((index = text.IndexOf(word, index, StringComparison.OrdinalIgnoreCase)) != -1)
+//         {
+//             count++;
+//             index += word.Length;
+//         }
+
+//         Console.WriteLine("Кількість входжень: " + count);
+//     }
+// }
