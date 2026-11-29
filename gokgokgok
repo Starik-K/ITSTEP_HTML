@@ -1,0 +1,125 @@
+//1
+//using System;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        int[,] arr = new int[5, 5];
+//        Random random = new Random();
+
+//        int min = 100;
+//        int max = -100;
+//        int minIndex = 0;
+//        int maxIndex = 0;
+
+//        for (int i = 0; i < 5; i++)
+//        {
+//            for (int j = 0; j < 5; j++)
+//            {
+//                arr[i, j] = random.Next(-100, 101);
+
+//                Console.Write(arr[i, j] + "\t");
+
+//                int index = i * 5 + j;
+
+//                if (arr[i, j] < min)
+//                {
+//                    min = arr[i, j];
+//                    minIndex = index;
+//                }
+
+//                if (arr[i, j] > max)
+//                {
+//                    max = arr[i, j];
+//                    maxIndex = index;
+//                }
+//            }
+
+//            Console.WriteLine();
+//        }
+
+//        int start = Math.Min(minIndex, maxIndex);
+//        int end = Math.Max(minIndex, maxIndex);
+
+//        int sum = 0;
+
+//        for (int i = start + 1; i < end; i++)
+//        {
+//            sum += arr[i / 5, i % 5];
+//        }
+
+//        Console.WriteLine("\nМінімум: " + min);
+//        Console.WriteLine("Максимум: " + max);
+//        Console.WriteLine("Сума між ними: " + sum);
+//    }
+//}
+//2
+//using System;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Console.Write("Введіть вираз: ");
+//        string expression = Console.ReadLine();
+
+//        string[] numbers = expression.Split(
+//            new char[] { '+', '-' },
+//            StringSplitOptions.RemoveEmptyEntries
+//        );
+
+//        int result = Convert.ToInt32(numbers[0]);
+//        int index = 1;
+
+//        for (int i = 0; i < expression.Length; i++)
+//        {
+//            if (expression[i] == '+')
+//            {
+//                result += Convert.ToInt32(numbers[index]);
+//                index++;
+//            }
+//            else if (expression[i] == '-')
+//            {
+//                result -= Convert.ToInt32(numbers[index]);
+//                index++;
+//            }
+//        }
+
+//        Console.WriteLine("Результат: " + result);
+//    }
+//}
+//3
+//using System;
+//using System.Text.RegularExpressions;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        string text = @"To be, or not to be, that is the question,
+//Whether 'tis nobler in the mind to suffer
+//The slings and arrows of outrageous fortune,
+//Or to take arms against a sea of troubles,
+//And by opposing end them? To die: to sleep;
+//No more; and by a sleep to say we end
+//The heart-ache and the thousand natural shocks
+//That flesh is heir to, 'tis a consummation
+//Devoutly to be wish'd. To die, to sleep";
+
+//        string badWord = "die";
+//        int count = 0;
+
+//        text = Regex.Replace(text, @"\b" + badWord + @"\b", match =>
+//        {
+//            count++;
+//            return new string('*', match.Value.Length);
+//        }, RegexOptions.IgnoreCase);
+
+//        Console.WriteLine("Результат:");
+//        Console.WriteLine(text);
+
+//        Console.WriteLine("\nСтатистика:");
+//        Console.WriteLine(count + " заміни слова " + badWord);
+//    }
+//}
