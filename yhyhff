@@ -1,0 +1,603 @@
+//zad1
+//using System;
+
+//class Program
+//{
+//    static int Multiply(int a, int b)
+//    {
+//        int result = 1;
+
+//        for (int i = a; i <= b; i++)
+//        {
+//            result *= i;
+//        }
+
+//        return result;
+//    }
+
+//    static void Main()
+//    {
+//        Console.Write("Введіть початок діапазону: ");
+//        int a = int.Parse(Console.ReadLine());
+
+//        Console.Write("Введіть кінець діапазону: ");
+//        int b = int.Parse(Console.ReadLine());
+
+//        Console.WriteLine("Добуток: " + Multiply(a, b));
+//    }
+//}
+//zad2
+//using System;
+
+//class Program
+//{
+//    static bool IsFibonacci(int number)
+//    {
+//        int a = 0;
+//        int b = 1;
+
+//        while (a < number)
+//        {
+//            int temp = a + b;
+//            a = b;
+//            b = temp;
+//        }
+
+//        return a == number;
+//    }
+
+//    static void Main()
+//    {
+//        Console.Write("Введіть число: ");
+//        int number = int.Parse(Console.ReadLine());
+
+//        if (IsFibonacci(number))
+//            Console.WriteLine("Це число Фібоначчі");
+//        else
+//            Console.WriteLine("Це не число Фібоначчі");
+//    }
+//}
+//zad3
+//using System;
+
+//class Program
+//{
+//    static void SortArray(int[] array, bool ascending)
+//    {
+//        for (int i = 0; i < array.Length - 1; i++)
+//        {
+//            for (int j = i + 1; j < array.Length; j++)
+//            {
+//                if (ascending && array[i] > array[j] ||
+//                    !ascending && array[i] < array[j])
+//                {
+//                    int temp = array[i];
+//                    array[i] = array[j];
+//                    array[j] = temp;
+//                }
+//            }
+//        }
+//    }
+
+//    static void Main()
+//    {
+//        int[] numbers = { 5, 2, 9, 1, 7 };
+
+//        Console.WriteLine("1 - За зростанням");
+//        Console.WriteLine("2 - За спаданням");
+//        Console.Write("Ваш вибір: ");
+
+//        int choice = int.Parse(Console.ReadLine());
+
+//        SortArray(numbers, choice == 1);
+
+//        foreach (int number in numbers)
+//        {
+//            Console.Write(number + " ");
+//        }
+//    }
+//}
+//zad4
+//using System;
+
+//class City
+//{
+//    private string name;
+//    private string country;
+//    private int population;
+//    private string phoneCode;
+//    private string districts;
+
+//    public void Input()
+//    {
+//        Console.Write("Назва міста: ");
+//        name = Console.ReadLine();
+
+//        Console.Write("Країна: ");
+//        country = Console.ReadLine();
+
+//        Console.Write("Кількість жителів: ");
+//        population = int.Parse(Console.ReadLine());
+
+//        Console.Write("Телефонний код: ");
+//        phoneCode = Console.ReadLine();
+
+//        Console.Write("Райони міста: ");
+//        districts = Console.ReadLine();
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine("\nІнформація про місто:");
+//        Console.WriteLine("Назва: " + name);
+//        Console.WriteLine("Країна: " + country);
+//        Console.WriteLine("Населення: " + population);
+//        Console.WriteLine("Телефонний код: " + phoneCode);
+//        Console.WriteLine("Райони: " + districts);
+//    }
+
+//    public string GetName() { return name; }
+//    public void SetName(string value) { name = value; }
+
+//    public string GetCountry() { return country; }
+//    public void SetCountry(string value) { country = value; }
+
+//    public int GetPopulation() { return population; }
+//    public void SetPopulation(int value) { population = value; }
+
+//    public string GetPhoneCode() { return phoneCode; }
+//    public void SetPhoneCode(string value) { phoneCode = value; }
+
+//    public string GetDistricts() { return districts; }
+//    public void SetDistricts(string value) { districts = value; }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        City city = new City();
+
+//        city.Input();
+//        city.Show();
+//    }
+//}
+//zad5
+//using System;
+
+//class Employee
+//{
+//    private string fullName;
+//    private string birthDate;
+//    private string phone;
+//    private string email;
+//    private string position;
+//    private string duties;
+
+//    public void Input()
+//    {
+//        Console.Write("ПІБ: ");
+//        fullName = Console.ReadLine();
+
+//        Console.Write("Дата народження: ");
+//        birthDate = Console.ReadLine();
+
+//        Console.Write("Телефон: ");
+//        phone = Console.ReadLine();
+
+//        Console.Write("Робочий email: ");
+//        email = Console.ReadLine();
+
+//        Console.Write("Посада: ");
+//        position = Console.ReadLine();
+
+//        Console.Write("Службові обов'язки: ");
+//        duties = Console.ReadLine();
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine("\nІнформація про співробітника:");
+//        Console.WriteLine("ПІБ: " + fullName);
+//        Console.WriteLine("Дата народження: " + birthDate);
+//        Console.WriteLine("Телефон: " + phone);
+//        Console.WriteLine("Email: " + email);
+//        Console.WriteLine("Посада: " + position);
+//        Console.WriteLine("Обов'язки: " + duties);
+//    }
+
+//    public string GetFullName() { return fullName; }
+//    public void SetFullName(string value) { fullName = value; }
+
+//    public string GetBirthDate() { return birthDate; }
+//    public void SetBirthDate(string value) { birthDate = value; }
+
+//    public string GetPhone() { return phone; }
+//    public void SetPhone(string value) { phone = value; }
+
+//    public string GetEmail() { return email; }
+//    public void SetEmail(string value) { email = value; }
+
+//    public string GetPosition() { return position; }
+//    public void SetPosition(string value) { position = value; }
+
+//    public string GetDuties() { return duties; }
+//    public void SetDuties(string value) { duties = value; }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Employee employee = new Employee();
+
+//        employee.Input();
+//        employee.Show();
+//    }
+//}
+//zad6
+//using System;
+
+//class Airplane
+//{
+//    private string name;
+//    private string manufacturer;
+//    private int year;
+//    private string type;
+
+//    public Airplane()
+//    {
+//        name = "Невідомо";
+//        manufacturer = "Невідомо";
+//        year = 0;
+//        type = "Невідомо";
+//    }
+
+//    public Airplane(string name, string manufacturer, int year, string type)
+//    {
+//        this.name = name;
+//        this.manufacturer = manufacturer;
+//        this.year = year;
+//        this.type = type;
+//    }
+
+//    public void Input()
+//    {
+//        Console.Write("Назва літака: ");
+//        name = Console.ReadLine();
+
+//        Console.Write("Виробник: ");
+//        manufacturer = Console.ReadLine();
+
+//        Console.Write("Рік випуску: ");
+//        year = int.Parse(Console.ReadLine());
+
+//        Console.Write("Тип літака: ");
+//        type = Console.ReadLine();
+//    }
+
+//    public void Input(string name, string manufacturer)
+//    {
+//        this.name = name;
+//        this.manufacturer = manufacturer;
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine("\nІнформація про літак:");
+//        Console.WriteLine("Назва: " + name);
+//        Console.WriteLine("Виробник: " + manufacturer);
+//        Console.WriteLine("Рік: " + year);
+//        Console.WriteLine("Тип: " + type);
+//    }
+
+//    public void Show(bool shortInfo)
+//    {
+//        if (shortInfo)
+//        {
+//            Console.WriteLine("Літак: " + name);
+//            Console.WriteLine("Виробник: " + manufacturer);
+//        }
+//        else
+//        {
+//            Show();
+//        }
+//    }
+
+//    public string GetName() { return name; }
+//    public void SetName(string value) { name = value; }
+
+//    public string GetManufacturer() { return manufacturer; }
+//    public void SetManufacturer(string value) { manufacturer = value; }
+
+//    public int GetYear() { return year; }
+//    public void SetYear(int value) { year = value; }
+
+//    public string GetType() { return type; }
+//    public void SetType(string value) { type = value; }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Airplane airplane = new Airplane();
+
+//        airplane.Input();
+//        airplane.Show();
+
+//        Console.WriteLine("\nКоротка інформація:");
+//        airplane.Show(true);
+//    }
+//}
+//zad7
+//using System;
+
+//class Matrix
+//{
+//    private int[,] numbers;
+//    private int rows;
+//    private int cols;
+
+//    public Matrix()
+//    {
+//        rows = 2;
+//        cols = 2;
+//        numbers = new int[rows, cols];
+//    }
+//    public Matrix(int rows, int cols)
+//    {
+//        this.rows = rows;
+//        this.cols = cols;
+//        numbers = new int[rows, cols];
+//    }
+
+//    public void Input()
+//    {
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                Console.Write("Елемент [" + i + "," + j + "]: ");
+//                numbers[i, j] = int.Parse(Console.ReadLine());
+//            }
+//        }
+//    }
+//    public void Input(int value)
+//    {
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                numbers[i, j] = value;
+//            }
+//        }
+//    }
+
+//    public void Show()
+//    {
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                Console.Write(numbers[i, j] + "\t");
+//            }
+
+//            Console.WriteLine();
+//        }
+//    }
+
+//    public void Show(string title)
+//    {
+//        Console.WriteLine(title);
+//        Show();
+//    }
+//    public int Max()
+//    {
+//        int max = numbers[0, 0];
+
+//        foreach (int number in numbers)
+//        {
+//            if (number > max)
+//                max = number;
+//        }
+
+//        return max;
+//    }
+
+//    public int Max(int value)
+//    {
+//        return Math.Max(Max(), value);
+//    }
+//    public int Min()
+//    {
+//        int min = numbers[0, 0];
+
+//        foreach (int number in numbers)
+//        {
+//            if (number < min)
+//                min = number;
+//        }
+
+//        return min;
+//    }
+
+//    public int Min(int value)
+//    {
+//        return Math.Min(Min(), value);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Matrix matrix = new Matrix(2, 3);
+
+//        matrix.Input();
+//        matrix.Show("Наша матриця:");
+
+//        Console.WriteLine("Максимум: " + matrix.Max());
+//        Console.WriteLine("Мінімум: " + matrix.Min());
+
+//        Console.WriteLine("Максимум з числом 100: " + matrix.Max(100));
+//    }
+//}
+
+//zad8
+//using System;
+
+//class Vector
+//{
+//    public static int[] Add(int[] a, int[] b)
+//    {
+//        int length = Math.Min(a.Length, b.Length);
+//        int[] result = new int[length];
+
+//        for (int i = 0; i < length; i++)
+//        {
+//            result[i] = a[i] + b[i];
+//        }
+
+//        return result;
+//    }
+
+//    public static int[] Subtract(int[] a, int[] b)
+//    {
+//        int length = Math.Min(a.Length, b.Length);
+//        int[] result = new int[length];
+
+//        for (int i = 0; i < length; i++)
+//        {
+//            result[i] = a[i] - b[i];
+//        }
+
+//        return result;
+//    }
+//    public static int Scalar(int[] a, int[] b)
+//    {
+//        int length = Math.Min(a.Length, b.Length);
+//        int result = 0;
+
+//        for (int i = 0; i < length; i++)
+//        {
+//            result += a[i] * b[i];
+//        }
+
+//        return result;
+//    }
+
+//    public static int[,] Add(int[,] a, int[,] b)
+//    {
+//        int rows = Math.Min(a.GetLength(0), b.GetLength(0));
+//        int cols = Math.Min(a.GetLength(1), b.GetLength(1));
+
+//        int[,] result = new int[rows, cols];
+
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                result[i, j] = a[i, j] + b[i, j];
+//            }
+//        }
+
+//        return result;
+//    }
+//    public static int[,] Subtract(int[,] a, int[,] b)
+//    {
+//        int rows = Math.Min(a.GetLength(0), b.GetLength(0));
+//        int cols = Math.Min(a.GetLength(1), b.GetLength(1));
+
+//        int[,] result = new int[rows, cols];
+
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                result[i, j] = a[i, j] - b[i, j];
+//            }
+//        }
+
+//        return result;
+//    }
+
+//    public static int Scalar(int[,] a, int[,] b)
+//    {
+//        int rows = Math.Min(a.GetLength(0), b.GetLength(0));
+//        int cols = Math.Min(a.GetLength(1), b.GetLength(1));
+
+//        int result = 0;
+
+//        for (int i = 0; i < rows; i++)
+//        {
+//            for (int j = 0; j < cols; j++)
+//            {
+//                result += a[i, j] * b[i, j];
+//            }
+//        }
+
+//        return result;
+//    }
+//    public static void Show(int[] array)
+//    {
+//        foreach (int number in array)
+//        {
+//            Console.Write(number + " ");
+//        }
+
+//        Console.WriteLine();
+//    }
+
+//    public static void Show(int[,] array)
+//    {
+//        for (int i = 0; i < array.GetLength(0); i++)
+//        {
+//            for (int j = 0; j < array.GetLength(1); j++)
+//            {
+//                Console.Write(array[i, j] + "\t");
+//            }
+
+//            Console.WriteLine();
+//        }
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        int[] a = { 1, 2, 3 };
+//        int[] b = { 4, 5, 6 };
+
+//        Console.WriteLine("Додавання:");
+//        Vector.Show(Vector.Add(a, b));
+
+//        Console.WriteLine("Віднімання:");
+//        Vector.Show(Vector.Subtract(a, b));
+
+//        Console.WriteLine("Скалярний добуток:");
+//        Console.WriteLine(Vector.Scalar(a, b));
+
+//        int[,] matrix1 =
+//        {
+//            { 1, 2 },
+//            { 3, 4 }
+//        };
+
+//        int[,] matrix2 =
+//        {
+//            { 5, 6 },
+//            { 7, 8 }
+//        };
+
+//        Console.WriteLine("\nДодавання матриць:");
+//        Vector.Show(Vector.Add(matrix1, matrix2));
+
+//        Console.WriteLine("Віднімання матриць:");
+//        Vector.Show(Vector.Subtract(matrix1, matrix2));
+
+//        Console.WriteLine("Скалярний добуток матриць:");
+//        Console.WriteLine(Vector.Scalar(matrix1, matrix2));
+//    }
+//}
