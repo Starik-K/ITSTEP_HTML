@@ -1,0 +1,522 @@
+//zad1
+//using System;
+
+//class Employee
+//{
+//    public double Salary { get; set; }
+
+//    public Employee(double salary)
+//    {
+//        Salary = salary;
+//    }
+
+//    public static Employee operator +(Employee e, double amount)
+//    {
+//        return new Employee(e.Salary + amount);
+//    }
+
+//    public static Employee operator -(Employee e, double amount)
+//    {
+//        return new Employee(e.Salary - amount);
+//    }
+
+//    public static bool operator ==(Employee a, Employee b)
+//    {
+//        return a.Salary == b.Salary;
+//    }
+
+//    public static bool operator !=(Employee a, Employee b)
+//    {
+//        return !(a == b);
+//    }
+
+//    public static bool operator >(Employee a, Employee b)
+//    {
+//        return a.Salary > b.Salary;
+//    }
+
+//    public static bool operator <(Employee a, Employee b)
+//    {
+//        return a.Salary < b.Salary;
+//    }
+
+//    public override bool Equals(object obj)
+//    {
+//        return obj is Employee e && Salary == e.Salary;
+//    }
+
+//    public override int GetHashCode()
+//    {
+//        return Salary.GetHashCode();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Employee e1 = new Employee(15000);
+//        Employee e2 = new Employee(20000);
+
+//        e1 = e1 + 5000;
+//        e2 = e2 - 3000;
+
+//        Console.WriteLine("Зарплата першого: " + e1.Salary);
+//        Console.WriteLine("Зарплата другого: " + e2.Salary);
+
+//        Console.WriteLine("Зарплати рівні: " + (e1 == e2));
+//        Console.WriteLine("Перша зарплата більша: " + (e1 > e2));
+//        Console.WriteLine("Перша зарплата менша: " + (e1 < e2));
+//    }
+//}
+//zad2
+//using System;
+
+//class Matrix
+//{
+//    private int[,] numbers;
+
+//    public int Rows { get; }
+//    public int Cols { get; }
+
+//    public int this[int i, int j]
+//    {
+//        get { return numbers[i, j]; }
+//        set { numbers[i, j] = value; }
+//    }
+
+//    public Matrix(int rows, int cols)
+//    {
+//        Rows = rows;
+//        Cols = cols;
+//        numbers = new int[rows, cols];
+//    }
+
+//    public void Input()
+//    {
+//        for (int i = 0; i < Rows; i++)
+//        {
+//            for (int j = 0; j < Cols; j++)
+//            {
+//                Console.Write("Елемент [" + i + "," + j + "]: ");
+//                numbers[i, j] = int.Parse(Console.ReadLine());
+//            }
+//        }
+//    }
+
+//    public void Show()
+//    {
+//        for (int i = 0; i < Rows; i++)
+//        {
+//            for (int j = 0; j < Cols; j++)
+//            {
+//                Console.Write(numbers[i, j] + "\t");
+//            }
+
+//            Console.WriteLine();
+//        }
+//    }
+
+//    public static Matrix operator +(Matrix a, Matrix b)
+//    {
+//        if (a.Rows != b.Rows || a.Cols != b.Cols)
+//            throw new Exception("Розміри матриць не збігаються!");
+
+//        Matrix result = new Matrix(a.Rows, a.Cols);
+
+//        for (int i = 0; i < a.Rows; i++)
+//        {
+//            for (int j = 0; j < a.Cols; j++)
+//            {
+//                result[i, j] = a[i, j] + b[i, j];
+//            }
+//        }
+
+//        return result;
+//    }
+
+//    public static Matrix operator -(Matrix a, Matrix b)
+//    {
+//        if (a.Rows != b.Rows || a.Cols != b.Cols)
+//            throw new Exception("Розміри матриць не збігаються!");
+
+//        Matrix result = new Matrix(a.Rows, a.Cols);
+
+//        for (int i = 0; i < a.Rows; i++)
+//        {
+//            for (int j = 0; j < a.Cols; j++)
+//            {
+//                result[i, j] = a[i, j] - b[i, j];
+//            }
+//        }
+
+//        return result;
+//    }
+
+//    public static Matrix operator *(Matrix a, Matrix b)
+//    {
+//        if (a.Cols != b.Rows)
+//            throw new Exception("Неможливо перемножити матриці!");
+
+//        Matrix result = new Matrix(a.Rows, b.Cols);
+
+//        for (int i = 0; i < a.Rows; i++)
+//        {
+//            for (int j = 0; j < b.Cols; j++)
+//            {
+//                for (int k = 0; k < a.Cols; k++)
+//                {
+//                    result[i, j] += a[i, k] * b[k, j];
+//                }
+//            }
+//        }
+
+//        return result;
+//    }
+
+//    public static Matrix operator *(Matrix a, int number)
+//    {
+//        Matrix result = new Matrix(a.Rows, a.Cols);
+
+//        for (int i = 0; i < a.Rows; i++)
+//        {
+//            for (int j = 0; j < a.Cols; j++)
+//            {
+//                result[i, j] = a[i, j] * number;
+//            }
+//        }
+
+//        return result;
+//    }
+
+//    public static bool operator ==(Matrix a, Matrix b)
+//    {
+//        if (ReferenceEquals(a, b))
+//            return true;
+
+//        if (a is null || b is null)
+//            return false;
+
+//        if (a.Rows != b.Rows || a.Cols != b.Cols)
+//            return false;
+
+//        for (int i = 0; i < a.Rows; i++)
+//        {
+//            for (int j = 0; j < a.Cols; j++)
+//            {
+//                if (a[i, j] != b[i, j])
+//                    return false;
+//            }
+//        }
+
+//        return true;
+//    }
+
+//    public static bool operator !=(Matrix a, Matrix b)
+//    {
+//        return !(a == b);
+//    }
+
+//    public override bool Equals(object obj)
+//    {
+//        return obj is Matrix m && this == m;
+//    }
+
+//    public override int GetHashCode()
+//    {
+//        return HashCode.Combine(Rows, Cols);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Matrix a = new Matrix(2, 2);
+//        Matrix b = new Matrix(2, 2);
+
+//        Console.WriteLine("Введіть першу матрицю:");
+//        a.Input();
+
+//        Console.WriteLine("Введіть другу матрицю:");
+//        b.Input();
+
+//        Console.WriteLine("\nДодавання:");
+//        Matrix sum = a + b;
+//        sum.Show();
+
+//        Console.WriteLine("\nВіднімання:");
+//        Matrix difference = a - b;
+//        difference.Show();
+
+//        Console.WriteLine("\nМноження матриць:");
+//        Matrix product = a * b;
+//        product.Show();
+
+//        Console.WriteLine("\nМноження на число 2:");
+//        Matrix multiplied = a * 2;
+//        multiplied.Show();
+
+//        Console.WriteLine("\nМатриці рівні: " + (a == b));
+//    }
+//}
+//zad3
+//using System;
+
+//class City
+//{
+//    public int Population { get; set; }
+
+//    public City(int population)
+//    {
+//        Population = population;
+//    }
+
+//    public static City operator +(City city, int amount)
+//    {
+//        return new City(city.Population + amount);
+//    }
+
+//    public static City operator -(City city, int amount)
+//    {
+//        return new City(city.Population - amount);
+//    }
+
+//    public static bool operator ==(City a, City b)
+//    {
+//        return a.Population == b.Population;
+//    }
+
+//    public static bool operator !=(City a, City b)
+//    {
+//        return !(a == b);
+//    }
+
+//    public static bool operator >(City a, City b)
+//    {
+//        return a.Population > b.Population;
+//    }
+
+//    public static bool operator <(City a, City b)
+//    {
+//        return a.Population < b.Population;
+//    }
+
+//    public override bool Equals(object obj)
+//    {
+//        return obj is City city && Population == city.Population;
+//    }
+
+//    public override int GetHashCode()
+//    {
+//        return Population.GetHashCode();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        City city1 = new City(1000000);
+//        City city2 = new City(500000);
+
+//        city1 = city1 + 200000;
+//        city2 = city2 - 100000;
+
+//        Console.WriteLine("Населення першого міста: " + city1.Population);
+//        Console.WriteLine("Населення другого міста: " + city2.Population);
+
+//        Console.WriteLine("Перше місто більше: " + (city1 > city2));
+//        Console.WriteLine("Міста рівні: " + (city1 == city2));
+//    }
+//}
+//zad4
+//using System;
+
+//class CreditCard
+//{
+//    public double Balance { get; set; }
+
+//    public int CVC { get; set; }
+
+//    public CreditCard(double balance, int cvc)
+//    {
+//        Balance = balance;
+//        CVC = cvc;
+//    }
+
+//    public static CreditCard operator +(CreditCard card, double amount)
+//    {
+//        return new CreditCard(card.Balance + amount, card.CVC);
+//    }
+
+//    public static CreditCard operator -(CreditCard card, double amount)
+//    {
+//        return new CreditCard(card.Balance - amount, card.CVC);
+//    }
+
+//    public static bool operator ==(CreditCard a, CreditCard b)
+//    {
+//        return a.CVC == b.CVC;
+//    }
+
+//    public static bool operator !=(CreditCard a, CreditCard b)
+//    {
+//        return !(a == b);
+//    }
+
+//    public static bool operator >(CreditCard a, CreditCard b)
+//    {
+//        return a.Balance > b.Balance;
+//    }
+
+//    public static bool operator <(CreditCard a, CreditCard b)
+//    {
+//        return a.Balance < b.Balance;
+//    }
+
+//    public override bool Equals(object obj)
+//    {
+//        return obj is CreditCard card && CVC == card.CVC;
+//    }
+
+//    public override int GetHashCode()
+//    {
+//        return CVC.GetHashCode();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        CreditCard card1 = new CreditCard(5000, 123);
+//        CreditCard card2 = new CreditCard(8000, 456);
+
+//        card1 = card1 + 2000;
+//        card2 = card2 - 1000;
+
+//        Console.WriteLine("Баланс першої картки: " + card1.Balance);
+//        Console.WriteLine("Баланс другої картки: " + card2.Balance);
+
+//        Console.WriteLine("Перша картка має більший баланс: " + (card1 > card2));
+//        Console.WriteLine("CVC-коди однакові: " + (card1 == card2));
+//    }
+//}
+//zad5
+//using System;
+
+//class Currency
+//{
+//    public string Name { get; set; }
+//    public double ExchangeRate { get; set; }
+//    public double Amount { get; set; }
+
+//    public Currency(string name, double rate, double amount)
+//    {
+//        Name = name;
+//        ExchangeRate = rate;
+//        Amount = amount;
+//    }
+
+//    public static implicit operator double(Currency currency)
+//    {
+//        return currency.Amount * currency.ExchangeRate;
+//    }
+
+//    public static explicit operator Currency(double dollars)
+//    {
+//        return new Currency("USD", 1, dollars);
+//    }
+
+//    public Currency ConvertTo(string name, double rate)
+//    {
+//        double dollars = Amount * ExchangeRate;
+//        double newAmount = dollars / rate;
+
+//        return new Currency(name, rate, newAmount);
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine(Amount + " " + Name);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Currency euro = new Currency("EUR", 1.08, 100);
+
+//        double dollars = euro;
+
+//        Console.WriteLine("Сума в доларах: " + dollars);
+
+//        Currency usd = (Currency)200;
+
+//        Console.WriteLine("Долари:");
+//        usd.Show();
+
+//        Currency pounds = euro.ConvertTo("GBP", 1.27);
+
+//        Console.WriteLine("Після конвертації:");
+//        pounds.Show();
+//    }
+//}
+//zad6
+//using System;
+
+//class Player
+//{
+//    public string Name { get; set; }
+
+//    private int score;
+
+//    public int Score
+//    {
+//        get { return score; }
+//        set
+//        {
+//            score = value;
+//            Level = score / 100 + 1;
+//        }
+//    }
+
+//    public int Level { get; private set; }
+
+//    public Player(string name, int score)
+//    {
+//        Name = name;
+//        Score = score;
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine("Ім'я: " + Name);
+//        Console.WriteLine("Очки: " + Score);
+//        Console.WriteLine("Рівень: " + Level);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Player player = new Player("Player1", 50);
+
+//        player.Show();
+
+//        Console.WriteLine("\nГравець отримав 100 очок!");
+
+//        player.Score += 100;
+
+//        player.Show();
+
+//        Console.WriteLine("\nГравець отримав ще 200 очок!");
+
+//        player.Score += 200;
+
+//        player.Show();
+//    }
+//}
