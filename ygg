@@ -1,0 +1,181 @@
+
+////1
+//using System;
+
+//class MusicalInstrument
+//{
+//    public string Name;
+//    public string Characteristics;
+
+//    public MusicalInstrument(string name, string characteristics)
+//    {
+//        Name = name;
+//        Characteristics = characteristics;
+//    }
+
+//    public virtual void Sound()
+//    {
+//        Console.WriteLine("Звук музичного інструмента");
+//    }
+
+//    public virtual void Show()
+//    {
+//        Console.WriteLine("Назва: " + Name);
+//    }
+
+//    public virtual void Desc()
+//    {
+//        Console.WriteLine("Опис: " + Characteristics);
+//    }
+
+//    public virtual void History()
+//    {
+//        Console.WriteLine("Історія музичного інструмента");
+//    }
+//}
+
+//class Violin : MusicalInstrument
+//{
+//    public Violin() : base("Скрипка", "Струнний смичковий музичний інструмент.")
+//    {
+//    }
+
+//    public override void Sound()
+//    {
+//        Console.WriteLine("Скрипка: І-і-і-і!");
+//    }
+
+//    public override void History()
+//    {
+//        Console.WriteLine("Скрипка з'явилася в Європі у XVI столітті.");
+//    }
+//}
+
+//class Trombone : MusicalInstrument
+//{
+//    public Trombone() : base("Тромбон", "Мідний духовий музичний інструмент.")
+//    {
+//    }
+
+//    public override void Sound()
+//    {
+//        Console.WriteLine("Тромбон: Ту-у-у!");
+//    }
+
+//    public override void History()
+//    {
+//        Console.WriteLine("Тромбон сформувався у XV столітті.");
+//    }
+//}
+
+//class Ukulele : MusicalInstrument
+//{
+//    public Ukulele() : base("Укулеле", "Невеликий чотириструнний щипковий інструмент.")
+//    {
+//    }
+
+//    public override void Sound()
+//    {
+//        Console.WriteLine("Укулеле: Дзинь-дзинь!");
+//    }
+
+//    public override void History()
+//    {
+//        Console.WriteLine("Укулеле виникло на Гаваях у XIX столітті.");
+//    }
+//}
+
+//class Cello : MusicalInstrument
+//{
+//    public Cello() : base("Віолончель", "Великий струнний смичковий інструмент.")
+//    {
+//    }
+
+//    public override void Sound()
+//    {
+//        Console.WriteLine("Віолончель: Бууу-у!");
+//    }
+
+//    public override void History()
+//    {
+//        Console.WriteLine("Віолончель з'явилася в Італії у XVI столітті.");
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        MusicalInstrument[] instruments =
+//        {
+//            new Violin(),
+//            new Trombone(),
+//            new Ukulele(),
+//            new Cello()
+//        };
+
+//        foreach (MusicalInstrument instrument in instruments)
+//        {
+//            instrument.Show();
+//            instrument.Sound();
+//            instrument.Desc();
+//            instrument.History();
+//            Console.WriteLine();
+//        }
+//    }
+//}
+
+//2
+//using System;
+
+//class Course
+//{
+//    public string Name;
+//    public int Duration;
+
+//    public Course(string name, int duration)
+//    {
+//        Name = name;
+//        Duration = duration;
+//    }
+
+//    public override string ToString()
+//    {
+//        return "Назва курсу: " + Name + "\nТривалість: " + Duration + " годин";
+//    }
+//}
+
+//class OnlineCourse : Course
+//{
+//    public string Platform;
+
+//    public OnlineCourse(string name, int duration, string platform)
+//        : base(name, duration)
+//    {
+//        Platform = platform;
+//    }
+
+//    public override string ToString()
+//    {
+//        return base.ToString() + "\nПлатформа: " + Platform;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Course course = new Course("Програмування на C#", 40);
+
+//        OnlineCourse onlineCourse = new OnlineCourse(
+//            "Основи C++",
+//            60,
+//            "Udemy"
+//        );
+
+//        Console.WriteLine(course);
+//        Console.WriteLine();
+
+//        Console.WriteLine(onlineCourse);
+//    }
+//}
