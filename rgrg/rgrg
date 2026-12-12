@@ -1,0 +1,164 @@
+////zad1
+//using System;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        try
+//        {
+//            Console.Write("Введіть число: ");
+//            string str = Console.ReadLine();
+
+//            int number = int.Parse(str);
+
+//            Console.WriteLine("Результат: " + number);
+//        }
+//        catch (OverflowException)
+//        {
+//            Console.WriteLine("Помилка: переповнення числа!");
+//        }
+//        catch (FormatException)
+//        {
+//            Console.WriteLine("Помилка: неправильне введення!");
+//        }
+//    }
+//}
+////zad2
+//using System;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        try
+//        {
+//            Console.Write("Введіть двійкове число: ");
+//            string str = Console.ReadLine();
+
+//            int number = Convert.ToInt32(str, 2);
+
+//            Console.WriteLine("Десяткове число: " + number);
+//        }
+//        catch (OverflowException)
+//        {
+//            Console.WriteLine("Помилка: переповнення числа!");
+//        }
+//        catch (FormatException)
+//        {
+//            Console.WriteLine("Помилка: можна вводити тільки 0 і 1!");
+//        }
+//        catch (ArgumentException)
+//        {
+//            Console.WriteLine("Помилка: неправильне введення!");
+//        }
+//    }
+//}
+////zad3
+//using System;
+
+//class CreditCard
+//{
+//    public string CardNumber;
+//    public string Owner;
+//    public string CVC;
+//    public DateTime ExpirationDate;
+
+//    public CreditCard(string cardNumber, string owner,
+//        string cvc, DateTime expirationDate)
+//    {
+//        if (cardNumber.Length != 16)
+//            throw new Exception("Неправильний номер картки!");
+
+//        foreach (char c in cardNumber)
+//        {
+//            if (!char.IsDigit(c))
+//                throw new Exception("Номер картки повинен містити тільки цифри!");
+//        }
+
+//        if (string.IsNullOrWhiteSpace(owner))
+//            throw new Exception("Не вказано власника картки!");
+
+//        if (cvc.Length != 3)
+//            throw new Exception("CVC повинен містити 3 цифри!");
+
+//        foreach (char c in cvc)
+//        {
+//            if (!char.IsDigit(c))
+//                throw new Exception("CVC повинен містити тільки цифри!");
+//        }
+
+//        if (expirationDate <= DateTime.Now)
+//            throw new Exception("Термін дії картки закінчився!");
+
+//        CardNumber = cardNumber;
+//        Owner = owner;
+//        CVC = cvc;
+//        ExpirationDate = expirationDate;
+//    }
+
+//    public void ShowInfo()
+//    {
+//        Console.WriteLine("Номер картки: " + CardNumber);
+//        Console.WriteLine("Власник: " + Owner);
+//        Console.WriteLine("CVC: " + CVC);
+//        Console.WriteLine("Дата завершення: " + ExpirationDate.ToShortDateString());
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        try
+//        {
+//            CreditCard card = new CreditCard(
+//                "1234567812345678",
+//                "Іван Іваненко",
+//                "123",
+//                new DateTime(2028, 12, 31)
+//            );
+
+//            card.ShowInfo();
+//        }
+//        catch (Exception ex)
+//        {
+//            Console.WriteLine("Помилка: " + ex.Message);
+//        }
+//    }
+//}
+////zad4
+//using System;
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        try
+//        {
+//            Console.Write("Введіть вираз: ");
+//            string str = Console.ReadLine();
+
+//            string[] numbers = str.Split('*');
+
+//            int result = 1;
+
+//            foreach (string item in numbers)
+//            {
+//                int number = int.Parse(item);
+
+//                result = checked(result * number);
+//            }
+
+//            Console.WriteLine("Результат: " + result);
+//        }
+//        catch (FormatException)
+//        {
+//            Console.WriteLine("Помилка: неправильний математичний вираз!");
+//        }
+//        catch (OverflowException)
+//        {
+//            Console.WriteLine("Помилка: переповнення типу int!");
+//        }
+//    }
+//}
