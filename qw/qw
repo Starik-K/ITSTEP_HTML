@@ -1,0 +1,222 @@
+////zadan
+
+//using System;
+
+//class BankruptException : ApplicationException
+//{
+//    public BankruptException(string message) : base(message)
+//    {
+//    }
+//}
+
+//class Money
+//{
+//    private long kopecks;
+
+//    public Money(long hryvnias, int kopiykas)
+//    {
+//        kopecks = hryvnias * 100 + kopiykas;
+
+//        if (kopecks < 0)
+//            throw new BankruptException("Банкрут! Сума не може бути від'ємною.");
+//    }
+
+//    private Money(long totalKopecks)
+//    {
+//        if (totalKopecks < 0)
+//            throw new BankruptException("Банкрут! Сума не може бути від'ємною.");
+
+//        kopecks = totalKopecks;
+//    }
+
+//    public static Money operator +(Money a, Money b)
+//    {
+//        return new Money(a.kopecks + b.kopecks);
+//    }
+
+//    public static Money operator -(Money a, Money b)
+//    {
+//        return new Money(a.kopecks - b.kopecks);
+//    }
+
+//    public static Money operator *(Money a, int number)
+//    {
+//        return new Money(a.kopecks * number);
+//    }
+
+//    public static Money operator /(Money a, int number)
+//    {
+//        if (number == 0)
+//            throw new DivideByZeroException("Ділення на нуль неможливе.");
+
+//        return new Money(a.kopecks / number);
+//    }
+
+//    public static Money operator ++(Money a)
+//    {
+//        return new Money(a.kopecks + 1);
+//    }
+
+//    public static Money operator --(Money a)
+//    {
+//        return new Money(a.kopecks - 1);
+//    }
+
+//    public static bool operator <(Money a, Money b)
+//    {
+//        return a.kopecks < b.kopecks;
+//    }
+
+//    public static bool operator >(Money a, Money b)
+//    {
+//        return a.kopecks > b.kopecks;
+//    }
+
+//    public static bool operator ==(Money a, Money b)
+//    {
+//        return a.kopecks == b.kopecks;
+//    }
+
+//    public static bool operator !=(Money a, Money b)
+//    {
+//        return a.kopecks != b.kopecks;
+//    }
+
+//    public override bool Equals(object obj)
+//    {
+//        if (obj is Money other)
+//            return kopecks == other.kopecks;
+
+//        return false;
+//    }
+
+//    public override int GetHashCode()
+//    {
+//        return kopecks.GetHashCode();
+//    }
+
+//    public override string ToString()
+//    {
+//        return (kopecks / 100) + " грн " + (kopecks % 100) + " коп.";
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Money money1 = new Money(100, 50);
+//        Money money2 = new Money(50, 25);
+
+//        while (true)
+//        {
+//            Console.WriteLine("\n МЕНЮ ");
+//            Console.WriteLine("1 Додавання (+)");
+//            Console.WriteLine("2 Віднімання (-)");
+//            Console.WriteLine("3 Множення (*)");
+//            Console.WriteLine("4 Ділення (/)");
+//            Console.WriteLine("5 Збільшення на 1 копійку (++)");
+//            Console.WriteLine("6 Зменшення на 1 копійку (--)");
+//            Console.WriteLine("7 Порівняння (<, >, ==, !=)");
+//            Console.WriteLine("8 Змінити грошові суми");
+//            Console.WriteLine("0 Вихід");
+//            Console.Write("Ваш вибір: ");
+
+//            try
+//            {
+//                int choice = int.Parse(Console.ReadLine());
+
+//                if (choice == 0)
+//                    break;
+
+//                if (choice == 8)
+//                {
+//                    Console.Write("Введіть гривні першої суми: ");
+//                    long h1 = long.Parse(Console.ReadLine());
+
+//                    Console.Write("Введіть копійки першої суми: ");
+//                    int k1 = int.Parse(Console.ReadLine());
+
+//                    Console.Write("Введіть гривні другої суми: ");
+//                    long h2 = long.Parse(Console.ReadLine());
+
+//                    Console.Write("Введіть копійки другої суми: ");
+//                    int k2 = int.Parse(Console.ReadLine());
+
+//                    money1 = new Money(h1, k1);
+//                    money2 = new Money(h2, k2);
+
+//                    Console.WriteLine("Суми успішно змінено!");
+//                    continue;
+//                }
+
+//                Console.WriteLine("\nПерша сума: " + money1);
+//                Console.WriteLine("Друга сума: " + money2);
+
+//                switch (choice)
+//                {
+//                    case 1:
+//                        Console.WriteLine("Результат: " + (money1 + money2));
+//                        break;
+
+//                    case 2:
+//                        Console.WriteLine("Результат: " + (money1 - money2));
+//                        break;
+
+//                    case 3:
+//                        Console.Write("Введіть множник: ");
+//                        int m = int.Parse(Console.ReadLine());
+//                        Console.WriteLine("Результат: " + (money1 * m));
+//                        break;
+
+//                    case 4:
+//                        Console.Write("Введіть дільник: ");
+//                        int d = int.Parse(Console.ReadLine());
+//                        Console.WriteLine("Результат: " + (money1 / d));
+//                        break;
+
+//                    case 5:
+//                        money1++;
+//                        Console.WriteLine("Перша сума: " + money1);
+//                        break;
+
+//                    case 6:
+//                        money1--;
+//                        Console.WriteLine("Перша сума: " + money1);
+//                        break;
+
+//                    case 7:
+//                        Console.WriteLine("Перша сума менша: " + (money1 < money2));
+//                        Console.WriteLine("Перша сума більша: " + (money1 > money2));
+//                        Console.WriteLine("Суми рівні: " + (money1 == money2));
+//                        Console.WriteLine("Суми не рівні: " + (money1 != money2));
+//                        break;
+
+//                    default:
+//                        Console.WriteLine("Невірний пункт меню!");
+//                        break;
+//                }
+//            }
+//            catch (BankruptException ex)
+//            {
+//                Console.WriteLine("Помилка: " + ex.Message);
+//            }
+//            catch (DivideByZeroException ex)
+//            {
+//                Console.WriteLine("Помилка: " + ex.Message);
+//            }
+//            catch (OverflowException)
+//            {
+//                Console.WriteLine("Помилка: число занадто велике!");
+//            }
+//            catch (FormatException)
+//            {
+//                Console.WriteLine("Помилка: введіть правильне число!");
+//            }
+//            catch (Exception ex)
+//            {
+//                Console.WriteLine("Помилка: " + ex.Message);
+//            }
+//        }
+//    }
+//}
