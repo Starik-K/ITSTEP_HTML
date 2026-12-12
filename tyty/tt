@@ -1,0 +1,474 @@
+
+////+++++++++++++++++++++
+////    zad1
+//using System;
+//using System.Text;
+
+//class Human
+//{
+//    public string Name;
+//    public int Age;
+
+//    public Human(string name, int age)
+//    {
+//        Name = name;
+//        Age = age;
+//    }
+
+//    public virtual void DoWork()
+//    {
+//        Console.WriteLine("Людина працює!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.AppendLine("Ім'я: " + Name);
+//        sb.AppendLine("Вік: " + Age);
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Builder : Human
+//{
+//    public string Position;
+
+//    public Builder(string name, int age, string position)
+//        : base(name, age)
+//    {
+//        Position = position;
+//    }
+
+//    public override void DoWork()
+//    {
+//        Console.WriteLine("Будівельник " + Name + " будує!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Посада: " + Position);
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Sailor : Human
+//{
+//    public string Rank;
+
+//    public Sailor(string name, int age, string rank)
+//        : base(name, age)
+//    {
+//        Rank = rank;
+//    }
+
+//    public override void DoWork()
+//    {
+//        Console.WriteLine("Моряк " + Name + " працює на кораблі!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Звання: " + Rank);
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Pilot : Human
+//{
+//    public int Flights;
+
+//    public Pilot(string name, int age, int flights)
+//        : base(name, age)
+//    {
+//        Flights = flights;
+//    }
+
+//    public override void DoWork()
+//    {
+//        Console.WriteLine("Льотчик " + Name + " керує літаком!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Кількість рейсів: " + Flights);
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Builder builder = new Builder("Олександр", 35, "Муляр");
+//        Sailor sailor = new Sailor("Іван", 28, "Капітан");
+//        Pilot pilot = new Pilot("Андрій", 40, 150);
+
+//        Console.WriteLine(builder);
+//        builder.DoWork();
+
+//        Console.WriteLine();
+
+//        Console.WriteLine(sailor);
+//        sailor.DoWork();
+
+//        Console.WriteLine();
+
+//        Console.WriteLine(pilot);
+//        pilot.DoWork();
+//    }
+//}
+
+////zad3
+//using System;
+//using System.Text;
+
+//abstract class Animal
+//{
+//    public string Name;
+//    public int Age;
+
+//    public Animal(string name, int age)
+//    {
+//        Name = name;
+//        Age = age;
+//    }
+
+//    public abstract void DoSound();
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.AppendLine("Ім'я: " + Name);
+//        sb.AppendLine("Вік: " + Age);
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Tiger : Animal
+//{
+//    public double Weight;
+
+//    public Tiger(string name, int age, double weight)
+//        : base(name, age)
+//    {
+//        Weight = weight;
+//    }
+
+//    public override void DoSound()
+//    {
+//        Console.WriteLine("Тигр " + Name + ": Р-р-р!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Вага: " + Weight + " кг");
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Crocodile : Animal
+//{
+//    public double Length;
+
+//    public Crocodile(string name, int age, double length)
+//        : base(name, age)
+//    {
+//        Length = length;
+//    }
+
+//    public override void DoSound()
+//    {
+//        Console.WriteLine("Крокодил " + Name + ": Ш-ш-ш!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Довжина: " + Length + " м");
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Kangaroo : Animal
+//{
+//    public double JumpHeight;
+
+//    public Kangaroo(string name, int age, double jumpHeight)
+//        : base(name, age)
+//    {
+//        JumpHeight = jumpHeight;
+//    }
+
+//    public override void DoSound()
+//    {
+//        Console.WriteLine("Кенгуру " + Name + ": Туп-туп!");
+//    }
+
+//    public override string ToString()
+//    {
+//        StringBuilder sb = new StringBuilder();
+
+//        sb.Append(base.ToString());
+//        sb.AppendLine("Висота стрибка: " + JumpHeight + " м");
+
+//        return sb.ToString();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Tiger tiger = new Tiger("Шерхан", 5, 220);
+//        Crocodile crocodile = new Crocodile("Гена", 10, 4.5);
+//        Kangaroo kangaroo = new Kangaroo("Роккі", 3, 2.5);
+
+//        Console.WriteLine(tiger);
+//        tiger.DoSound();
+
+//        Console.WriteLine();
+
+//        Console.WriteLine(crocodile);
+//        crocodile.DoSound();
+
+//        Console.WriteLine();
+
+//        Console.WriteLine(kangaroo);
+//        kangaroo.DoSound();
+//    }
+//}
+
+//zad4
+//using System;
+//using System.Collections.Generic;
+
+//abstract class GeometricFigure
+//{
+//    public abstract double Area();
+//    public abstract double Perimeter();
+//}
+
+//class Triangle : GeometricFigure
+//{
+//    double a, b, c;
+
+//    public Triangle(double a, double b, double c)
+//    {
+//        this.a = a;
+//        this.b = b;
+//        this.c = c;
+//    }
+
+//    public override double Area()
+//    {
+//        double p = (a + b + c) / 2;
+
+//        return Math.Sqrt(p * (p - a) * (p - b) * (p - c));
+//    }
+
+//    public override double Perimeter()
+//    {
+//        return a + b + c;
+//    }
+//}
+
+//class Rectangle : GeometricFigure
+//{
+//    double a, b;
+
+//    public Rectangle(double a, double b)
+//    {
+//        this.a = a;
+//        this.b = b;
+//    }
+
+//    public override double Area()
+//    {
+//        return a * b;
+//    }
+
+//    public override double Perimeter()
+//    {
+//        return 2 * (a + b);
+//    }
+//}
+
+//class Parallelogram : GeometricFigure
+//{
+//    double a, b, height;
+
+//    public Parallelogram(double a, double b, double height)
+//    {
+//        this.a = a;
+//        this.b = b;
+//        this.height = height;
+//    }
+
+//    public override double Area()
+//    {
+//        return a * height;
+//    }
+
+//    public override double Perimeter()
+//    {
+//        return 2 * (a + b);
+//    }
+//}
+
+//class Trapezoid : GeometricFigure
+//{
+//    double a, b, c, d, height;
+
+//    public Trapezoid(double a, double b, double c,
+//        double d, double height)
+//    {
+//        this.a = a;
+//        this.b = b;
+//        this.c = c;
+//        this.d = d;
+//        this.height = height;
+//    }
+
+//    public override double Area()
+//    {
+//        return (a + b) * height / 2;
+//    }
+
+//    public override double Perimeter()
+//    {
+//        return a + b + c + d;
+//    }
+//}
+
+//class Circle : GeometricFigure
+//{
+//    double radius;
+
+//    public Circle(double radius)
+//    {
+//        this.radius = radius;
+//    }
+
+//    public override double Area()
+//    {
+//        return Math.PI * radius * radius;
+//    }
+
+//    public override double Perimeter()
+//    {
+//        return 2 * Math.PI * radius;
+//    }
+//}
+
+//class Ellipse : GeometricFigure
+//{
+//    double a, b;
+
+//    public Ellipse(double a, double b)
+//    {
+//        this.a = a;
+//        this.b = b;
+//    }
+
+//    public override double Area()
+//    {
+//        return Math.PI * a * b;
+//    }
+
+//    public override double Perimeter()
+//    {
+//        double h = Math.Pow(a - b, 2) / Math.Pow(a + b, 2);
+
+//        return Math.PI * (a + b) *
+//            (1 + 3 * h / (10 + Math.Sqrt(4 - 3 * h)));
+//    }
+//}
+
+//class CompositeFigure
+//{
+//    List<GeometricFigure> figures = new List<GeometricFigure>();
+
+//    public void AddFigure(GeometricFigure figure)
+//    {
+//        figures.Add(figure);
+//    }
+
+//    public double Area()
+//    {
+//        double sum = 0;
+
+//        foreach (GeometricFigure figure in figures)
+//        {
+//            sum += figure.Area();
+//        }
+
+//        return sum;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Triangle triangle = new Triangle(3, 4, 5);
+//        Rectangle rectangle = new Rectangle(5, 8);
+//        Parallelogram parallelogram = new Parallelogram(6, 4, 3);
+//        Trapezoid trapezoid = new Trapezoid(5, 8, 4, 4, 3);
+//        Circle circle = new Circle(5);
+//        Ellipse ellipse = new Ellipse(6, 4);
+
+//        Console.WriteLine("Площа трикутника: " + triangle.Area());
+//        Console.WriteLine("Периметр трикутника: " + triangle.Perimeter());
+
+//        Console.WriteLine("Площа прямокутника: " + rectangle.Area());
+//        Console.WriteLine("Периметр прямокутника: " + rectangle.Perimeter());
+
+//        Console.WriteLine("Площа паралелограма: " + parallelogram.Area());
+//        Console.WriteLine("Периметр паралелограма: " + parallelogram.Perimeter());
+
+//        Console.WriteLine("Площа трапеції: " + trapezoid.Area());
+//        Console.WriteLine("Периметр трапеції: " + trapezoid.Perimeter());
+
+//        Console.WriteLine("Площа кола: " + circle.Area());
+//        Console.WriteLine("Периметр кола: " + circle.Perimeter());
+
+//        Console.WriteLine("Площа еліпса: " + ellipse.Area());
+//        Console.WriteLine("Периметр еліпса: " + ellipse.Perimeter());
+
+//        CompositeFigure composite = new CompositeFigure();
+
+//        composite.AddFigure(triangle);
+//        composite.AddFigure(rectangle);
+//        composite.AddFigure(circle);
+
+//        Console.WriteLine();
+//        Console.WriteLine("Площа складової фігури: " + composite.Area());
+//    }
+//}
+
+
+
+
