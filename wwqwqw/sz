@@ -1,0 +1,320 @@
+////zad1
+//using System;
+
+//interface IOutput
+//{
+//    void Show();
+//    void Show(string info);
+//}
+
+//class MyArray : IOutput
+//{
+//    private int[] arr;
+
+//    public MyArray(int[] array)
+//    {
+//        arr = array;
+//    }
+
+//    public void Show()
+//    {
+//        foreach (int item in arr)
+//        {
+//            Console.Write(item + " ");
+//        }
+//        Console.WriteLine();
+//    }
+
+//    public void Show(string info)
+//    {
+//        Console.WriteLine(info);
+//        Show();
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        MyArray array = new MyArray(new int[] { 5, 2, 8, 1, 9 });
+
+//        array.Show();
+//        array.Show("Елементи масиву:");
+//    }
+//}
+//zad2
+//using System;
+
+//interface IMath
+//{
+//    int Max();
+//    int Min();
+//    float Avg();
+//    bool Search(int valueToSearch);
+//}
+
+//class MyArray : IMath
+//{
+//    private int[] arr;
+
+//    public MyArray(int[] array)
+//    {
+//        arr = array;
+//    }
+
+//    public int Max()
+//    {
+//        return arr.Max();
+//    }
+
+//    public int Min()
+//    {
+//        return arr.Min();
+//    }
+
+//    public float Avg()
+//    {
+//        return (float)arr.Average();
+//    }
+
+//    public bool Search(int valueToSearch)
+//    {
+//        return Array.IndexOf(arr, valueToSearch) != -1;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        MyArray array = new MyArray(new int[] { 4, 8, 2, 10, 6 });
+
+//        Console.WriteLine("Максимум: " + array.Max());
+//        Console.WriteLine("Мінімум: " + array.Min());
+//        Console.WriteLine("Середнє: " + array.Avg());
+//        Console.WriteLine("Пошук числа 8: " + array.Search(8));
+//    }
+//}
+//zad3
+//using System;
+
+//interface ISort
+//{
+//    void SortAsc();
+//    void SortDesc();
+//    void SortByParam(bool isAsc);
+//}
+
+//class MyArray : ISort
+//{
+//    private int[] arr;
+
+//    public MyArray(int[] array)
+//    {
+//        arr = array;
+//    }
+
+//    public void SortAsc()
+//    {
+//        Array.Sort(arr);
+//    }
+
+//    public void SortDesc()
+//    {
+//        Array.Sort(arr);
+//        Array.Reverse(arr);
+//    }
+
+//    public void SortByParam(bool isAsc)
+//    {
+//        if (isAsc)
+//            SortAsc();
+//        else
+//            SortDesc();
+//    }
+
+//    public void Show()
+//    {
+//        Console.WriteLine(string.Join(" ", arr));
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        MyArray array = new MyArray(new int[] { 5, 2, 9, 1, 7 });
+
+//        array.SortAsc();
+//        array.Show();
+
+//        array.SortDesc();
+//        array.Show();
+
+//        array.SortByParam(true);
+//        array.Show();
+
+//        array.SortByParam(false);
+//        array.Show();
+//    }
+//}
+
+//zad4
+//using System;
+
+//interface IShape
+//{
+//    double CalculateArea();
+//    double CalculatePerimeter();
+//}
+
+//class Circle : IShape
+//{
+//    private double radius;
+
+//    public Circle(double radius)
+//    {
+//        this.radius = radius;
+//    }
+
+//    public double CalculateArea()
+//    {
+//        return Math.PI * radius * radius;
+//    }
+
+//    public double CalculatePerimeter()
+//    {
+//        return 2 * Math.PI * radius;
+//    }
+//}
+
+//class Rectangle : IShape
+//{
+//    private double width;
+//    private double height;
+
+//    public Rectangle(double width, double height)
+//    {
+//        this.width = width;
+//        this.height = height;
+//    }
+
+//    public double CalculateArea()
+//    {
+//        return width * height;
+//    }
+
+//    public double CalculatePerimeter()
+//    {
+//        return 2 * (width + height);
+//    }
+//}
+
+//class Triangle : IShape
+//{
+//    private double a, b, c;
+
+//    public Triangle(double a, double b, double c)
+//    {
+//        this.a = a;
+//        this.b = b;
+//        this.c = c;
+//    }
+
+//    public double CalculateArea()
+//    {
+//        double p = CalculatePerimeter() / 2;
+//        return Math.Sqrt(p * (p - a) * (p - b) * (p - c));
+//    }
+
+//    public double CalculatePerimeter()
+//    {
+//        return a + b + c;
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        IShape circle = new Circle(5);
+//        IShape rectangle = new Rectangle(4, 6);
+//        IShape triangle = new Triangle(3, 4, 5);
+
+//        Console.WriteLine("Коло:");
+//        Console.WriteLine("Площа: " + circle.CalculateArea());
+//        Console.WriteLine("Периметр: " + circle.CalculatePerimeter());
+
+//        Console.WriteLine("Прямокутник:");
+//        Console.WriteLine("Площа: " + rectangle.CalculateArea());
+//        Console.WriteLine("Периметр: " + rectangle.CalculatePerimeter());
+
+//        Console.WriteLine("Трикутник:");
+//        Console.WriteLine("Площа: " + triangle.CalculateArea());
+//        Console.WriteLine("Периметр: " + triangle.CalculatePerimeter());
+//    }
+//}
+////zad5
+//using System;
+
+//interface IDrivable
+//{
+//    void StartEngine();
+//    void StopEngine();
+//    void Drive();
+//}
+
+//class Car : IDrivable
+//{
+//    public void StartEngine()
+//    {
+//        Console.WriteLine("Автомобіль: двигун запущено");
+//    }
+
+//    public void StopEngine()
+//    {
+//        Console.WriteLine("Автомобіль: двигун зупинено");
+//    }
+
+//    public void Drive()
+//    {
+//        Console.WriteLine("Автомобіль їде");
+//    }
+//}
+
+//class Motorcycle : IDrivable
+//{
+//    public void StartEngine()
+//    {
+//        Console.WriteLine("Мотоцикл: двигун запущено");
+//    }
+
+//    public void StopEngine()
+//    {
+//        Console.WriteLine("Мотоцикл: двигун зупинено");
+//    }
+
+//    public void Drive()
+//    {
+//        Console.WriteLine("Мотоцикл їде");
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        IDrivable car = new Car();
+//        IDrivable motorcycle = new Motorcycle();
+
+//        car.StartEngine();
+//        car.Drive();
+//        car.StopEngine();
+
+//        Console.WriteLine();
+
+//        motorcycle.StartEngine();
+//        motorcycle.Drive();
+//        motorcycle.StopEngine();
+//    }
+//}
