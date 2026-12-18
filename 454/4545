@@ -1,0 +1,264 @@
+////zadan1
+
+//using System;
+
+//delegate void MessageHandler(string message);
+
+//class Program
+//{
+//    static void Red(string message)
+//    {
+//        Console.ForegroundColor = ConsoleColor.Red;
+//        Console.WriteLine(message);
+//        Console.ResetColor();
+//    }
+
+//    static void Green(string message)
+//    {
+//        Console.ForegroundColor = ConsoleColor.Green;
+//        Console.WriteLine(message);
+//        Console.ResetColor();
+//    }
+
+//    static void Blue(string message)
+//    {
+//        Console.ForegroundColor = ConsoleColor.Blue;
+//        Console.WriteLine(message);
+//        Console.ResetColor();
+//    }
+
+//    static void Yellow(string message)
+//    {
+//        Console.ForegroundColor = ConsoleColor.Yellow;
+//        Console.WriteLine(message);
+//        Console.ResetColor();
+//    }
+
+//    static void Main()
+//    {
+//        MessageHandler handler;
+
+//        handler = Red;
+//        handler("Червоне повідомлення");
+
+//        handler = Green;
+//        handler("Зелене повідомлення");
+
+//        handler = Blue;
+//        handler("Синє повідомлення");
+
+//        handler = Yellow;
+//        handler("Жовте повідомлення");
+//    }
+//}
+
+
+////zadan2
+
+//using System;
+
+//delegate double Operation(double a, double b);
+
+//class Program
+//{
+//    static double Add(double a, double b)
+//    {
+//        return a + b;
+//    }
+
+//    static double Subtract(double a, double b)
+//    {
+//        return a - b;
+//    }
+
+//    static double Multiply(double a, double b)
+//    {
+//        return a * b;
+//    }
+
+//    static double Divide(double a, double b)
+//    {
+//        if (b == 0)
+//        {
+//            Console.WriteLine("На нуль ділити не можна!");
+//            return 0;
+//        }
+
+//        return a / b;
+//    }
+
+//    static void Main()
+//    {
+//        double a = 20;
+//        double b = 5;
+
+//        Operation operation = Add;
+//        Console.WriteLine("Додавання: " + operation(a, b));
+
+//        operation = Subtract;
+//        Console.WriteLine("Віднімання: " + operation(a, b));
+
+//        operation = Multiply;
+//        Console.WriteLine("Множення: " + operation(a, b));
+
+//        operation = Divide;
+//        Console.WriteLine("Ділення: " + operation(a, b));
+//    }
+//}
+
+////zadan3
+
+//using System;
+
+//class Program
+//{
+//    static bool IsEven(int number)
+//    {
+//        return number % 2 == 0;
+//    }
+
+//    static bool IsOdd(int number)
+//    {
+//        return number % 2 != 0;
+//    }
+
+//    static bool IsPrime(int number)
+//    {
+//        if (number < 2)
+//            return false;
+
+//        for (int i = 2; i <= Math.Sqrt(number); i++)
+//        {
+//            if (number % i == 0)
+//                return false;
+//        }
+
+//        return true;
+//    }
+
+//    static bool IsFibonacci(int number)
+//    {
+//        if (number < 0)
+//            return false;
+
+//        int a = 0;
+//        int b = 1;
+
+//        while (a < number)
+//        {
+//            int temp = a + b;
+//            a = b;
+//            b = temp;
+//        }
+
+//        return a == number;
+//    }
+
+//    static void Main()
+//    {
+//        Predicate<int> check;
+
+//        int number = 13;
+
+//        check = IsEven;
+//        Console.WriteLine("Парне: " + check(number));
+
+//        check = IsOdd;
+//        Console.WriteLine("Непарне: " + check(number));
+
+//        check = IsPrime;
+//        Console.WriteLine("Просте: " + check(number));
+
+//        check = IsFibonacci;
+//        Console.WriteLine("Число Фібоначчі: " + check(number));
+//    }
+//}
+
+////zadan4
+
+//using System;
+//using System.Collections.Generic;
+
+//class MyConsoleLogger
+//{
+//    public void LogAdd(string value)
+//    {
+//        Console.WriteLine("Додано: " + value);
+//    }
+
+//    public void LogRemove(string value)
+//    {
+//        Console.WriteLine("Видалено: " + value);
+//    }
+
+//    public void LogChange(string oldValue, string newValue)
+//    {
+//        Console.WriteLine("Змінено: " + oldValue + " -> " + newValue);
+//    }
+//}
+
+//class MyCollection
+//{
+//    private List<string> items = new List<string>();
+
+//    public event Action<string> ItemAdded;
+//    public event Action<string> ItemRemoved;
+//    public event Action<string, string> ItemChanged;
+
+//    public void Add(string value)
+//    {
+//        items.Add(value);
+//        ItemAdded?.Invoke(value);
+//    }
+
+//    public void Remove(string value)
+//    {
+//        if (items.Remove(value))
+//        {
+//            ItemRemoved?.Invoke(value);
+//        }
+//    }
+
+//    public void Change(int index, string newValue)
+//    {
+//        if (index >= 0 && index < items.Count)
+//        {
+//            string oldValue = items[index];
+//            items[index] = newValue;
+//            ItemChanged?.Invoke(oldValue, newValue);
+//        }
+//    }
+
+//    public void Show()
+//    {
+//        foreach (string item in items)
+//        {
+//            Console.WriteLine(item);
+//        }
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        MyCollection collection = new MyCollection();
+//        MyConsoleLogger logger = new MyConsoleLogger();
+
+//        collection.ItemAdded += logger.LogAdd;
+//        collection.ItemRemoved += logger.LogRemove;
+//        collection.ItemChanged += logger.LogChange;
+
+//        collection.Add("Яблуко");
+//        collection.Add("Банан");
+//        collection.Add("Апельсин");
+
+//        collection.Change(1, "Груша");
+
+//        collection.Remove("Апельсин");
+
+//        Console.WriteLine("\nКолекція:");
+
+//        collection.Show();
+//    }
+//}
