@@ -1,0 +1,187 @@
+//zadda1
+//using System;
+
+//class Program
+//{
+//    static void ShowTime()
+//    {
+//        Console.WriteLine("Поточний час: " + DateTime.Now.ToLongTimeString());
+//    }
+
+//    static void ShowDate()
+//    {
+//        Console.WriteLine("Поточна дата: " + DateTime.Now.ToShortDateString());
+//    }
+
+//    static void ShowDay()
+//    {
+//        Console.WriteLine("День тижня: " + DateTime.Now.DayOfWeek);
+//    }
+
+//    static double TriangleArea(double a, double h)
+//    {
+//        return a * h / 2;
+//    }
+
+//    static double RectangleArea(double a, double b)
+//    {
+//        return a * b;
+//    }
+
+//    static void Main()
+//    {
+//        Action time = ShowTime;
+//        Action date = ShowDate;
+//        Action day = ShowDay;
+
+//        Func<double, double, double> triangle = TriangleArea;
+//        Func<double, double, double> rectangle = RectangleArea;
+
+//        Predicate<int> isPositive = x => x > 0;
+
+//        time();
+//        date();
+//        day();
+
+//        Console.WriteLine("Площа трикутника: " + triangle(5, 4));
+//        Console.WriteLine("Площа прямокутника: " + rectangle(5, 6));
+
+//        Console.WriteLine("Число додатне: " + isPositive(10));
+//    }
+//}
+
+//ZADAA2
+
+
+//using System;
+
+//class CreditCard
+//{
+//    public string CardNumber { get; set; }
+//    public string Owner { get; set; }
+//    public string ExpiryDate { get; set; }
+//    private string pin;
+//    public decimal CreditLimit { get; set; }
+//    public decimal Balance { get; private set; }
+
+//    public event Action<decimal> MoneyAdded;
+//    public event Action<decimal> MoneySpent;
+//    public event Action CreditUsed;
+//    public event Action<decimal> TargetReached;
+//    public event Action PinChanged;
+
+//    private decimal targetAmount;
+
+//    public CreditCard(string cardNumber, string owner, string expiryDate,
+//        string pin, decimal creditLimit, decimal balance, decimal targetAmount)
+//    {
+//        CardNumber = cardNumber;
+//        Owner = owner;
+//        ExpiryDate = expiryDate;
+//        this.pin = pin;
+//        CreditLimit = creditLimit;
+//        Balance = balance;
+//        this.targetAmount = targetAmount;
+//    }
+
+//    public void AddMoney(decimal amount)
+//    {
+//        if (amount <= 0)
+//            return;
+
+//        Balance += amount;
+//        MoneyAdded?.Invoke(amount);
+
+//        if (Balance >= targetAmount)
+//            TargetReached?.Invoke(Balance);
+//    }
+
+//    public void SpendMoney(decimal amount)
+//    {
+//        if (amount <= 0)
+//            return;
+
+//        if (Balance >= amount)
+//        {
+//            Balance -= amount;
+//            MoneySpent?.Invoke(amount);
+//        }
+//        else if (Balance + CreditLimit >= amount)
+//        {
+//            decimal creditPart = amount - Balance;
+//            Balance = 0;
+//            CreditUsed?.Invoke();
+
+//            MoneySpent?.Invoke(amount);
+//        }
+//        else
+//        {
+//            Console.WriteLine("Недостатньо коштів!");
+//        }
+//    }
+
+//    public void ChangePin(string oldPin, string newPin)
+//    {
+//        if (pin == oldPin)
+//        {
+//            pin = newPin;
+//            PinChanged?.Invoke();
+//        }
+//        else
+//        {
+//            Console.WriteLine("Неправильний PIN!");
+//        }
+//    }
+
+//    public void ShowInfo()
+//    {
+//        Console.WriteLine("Номер картки: " + CardNumber);
+//        Console.WriteLine("Власник: " + Owner);
+//        Console.WriteLine("Термін дії: " + ExpiryDate);
+//        Console.WriteLine("Кредитний ліміт: " + CreditLimit);
+//        Console.WriteLine("Баланс: " + Balance);
+//    }
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        CreditCard card = new CreditCard(
+//            "1234567890123456",
+//            "Іван Іванов",
+//            "12/28",
+//            "1234",
+//            5000,
+//            2000,
+//            4000
+//        );
+
+//        card.MoneyAdded += amount =>
+//            Console.WriteLine("Рахунок поповнено на: " + amount);
+
+//        card.MoneySpent += amount =>
+//            Console.WriteLine("Витрачено: " + amount);
+
+//        card.CreditUsed += () =>
+//            Console.WriteLine("Почалося використання кредитних коштів!");
+
+//        card.TargetReached += amount =>
+//            Console.WriteLine("Досягнуто задану суму: " + amount);
+
+//        card.PinChanged += () =>
+//            Console.WriteLine("PIN успішно змінено!");
+
+//        card.ShowInfo();
+
+//        Console.WriteLine();
+
+//        card.AddMoney(2500);
+//        card.SpendMoney(5000);
+//        card.ChangePin("1234", "5678");
+
+//        Console.WriteLine();
+
+//        card.ShowInfo();
+//    }
+//}
